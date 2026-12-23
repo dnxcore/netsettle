@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      # rustup reads rust-toolchain.toml and installs that exact toolchain.
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - run: rustup component add rustfmt clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: contracts
+      - uses: stellar/stellar-cli@v30.0.1
+
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      # Contracts first: the tests deploy the built Wasm.
+      - run: stellar contract build
+        working-directory: contracts
+      - run: cargo fmt --all --check
+        working-directory: contracts
+      - run: cargo clippy --all-targets --locked -- -D warnings
+        working-directory: contracts
+      - run: cargo test --locked
+        working-directory: contracts
+      - run: npm test
+      - run: npm run build
+
+  # Read-only checks of the recorded testnet settlements. Run by hand, because testnet can be reset
+  # or unavailable for reasons this repository cannot fix.
+  testnet:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run verify

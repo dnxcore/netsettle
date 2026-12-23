@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["netsettle", "vault"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.93.1"
+
+[workspace.dependencies]
+soroban-sdk = "=30.0.0"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+strip = "symbols"
+lto = true
+codegen-units = 1
+panic = "abort"

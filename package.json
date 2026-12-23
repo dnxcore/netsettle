@@ -1,0 +1,27 @@
+{
+  "name": "netsettle",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.js",
+    "redeploy": "stellar contract build --manifest-path contracts/Cargo.toml && node scripts/demo.js --record --exit",
+    "verify": "node scripts/verify.js",
+    "test": "node --test test/*.test.js",
+    "test:contract": "cd contracts && stellar contract build && cargo test --locked",
+    "build": "vite build web"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  }
+}

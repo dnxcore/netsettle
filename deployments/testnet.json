@@ -1,0 +1,101 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "unlockDelayLedgers": 120,
+  "code": {
+    "netsettle": {
+      "wasmHash": "a22babd2291ae25da8ec7f25d4e9b4adc57efdb9aa74d2c679ee4168c2471649",
+      "uploadTx": "30fc01f6af14cb6c691b719b9ee0a9c256eb8eb27018c1841603006fc945dec1"
+    },
+    "vault": {
+      "wasmHash": "da688dc239b386de297e3f9534fd36e794fd4f744ac70e36140abf64531721a5",
+      "uploadTx": null
+    }
+  },
+  "contract": "CDCK6E4IUETMZ27GZRBQH7M7L3ZTHLJQLXTHELCABSUIFE2VPC67PPTA",
+  "deployTx": "97c6f01561be9e78f1e0267a7bc1f972d97237291b8a3ca89d7e40d06abce152",
+  "deployLedger": 6403404,
+  "recordedAt": "2026-12-23T15:46:34.572Z",
+  "liveUntilLedger": 8477004,
+  "participants": "three agent processes, each with its own keys, all run by one operator on one machine",
+  "members": [
+    {
+      "id": 0,
+      "name": "scout",
+      "service": "search",
+      "wallet": "GAGNXX7ZGPMHKGOOAXSG7QFLRPRNQXODI5GEQ2UMDKYGYMSNYMC6LTHW",
+      "vault": "CDKYPJTE5CBSW7W77CNRJQQVHD76EMLA6CGB6G4DQIP72TMZQW6QICF4"
+    },
+    {
+      "id": 1,
+      "name": "editor",
+      "service": "summarize",
+      "wallet": "GCSEEKHIVQSE2YWVRT2WPXJSYIV5VPZSCVZCG7C456GFY2F4UQ7MSZD6",
+      "vault": "CCTJFHDV3G4HNWZFQJ3UFU62PDJ33X2KQG2OC4IMIC7MHZOS732PWEHX"
+    },
+    {
+      "id": 2,
+      "name": "tagger",
+      "service": "keywords",
+      "wallet": "GDVCWEEVMHKWCP2Z5PE5RNVGVHBUTL3OXFAIJ2736F6XZO4GE7DQXID3",
+      "vault": "CCPC3LGFV3IYE3N5HW2RENKTGP5UOM323UATRT6K6W4ILWTRQFVL72GV"
+    }
+  ],
+  "calls": 600,
+  "settlements": [
+    {
+      "hash": "d192b02a81a7cdf5c6a447c680b63c1cc0caf4a3eb84a0b499f32a1d063dd5a9",
+      "ledger": 6403419,
+      "fee": "170707",
+      "receipts": 300,
+      "calls": 300,
+      "gross": "1300000",
+      "transfers": [
+        {
+          "from": "editor",
+          "to": "scout",
+          "stroops": "50000"
+        },
+        {
+          "from": "tagger",
+          "to": "scout",
+          "stroops": "350000"
+        }
+      ],
+      "submittedBy": "scout"
+    },
+    {
+      "hash": "42631edaf37c8a14214b0fa9b22c142523363fa9a969f966ef972f897f4e99e7",
+      "ledger": 6403425,
+      "fee": "26993",
+      "receipts": 6,
+      "calls": 300,
+      "gross": "1300000",
+      "transfers": [
+        {
+          "from": "editor",
+          "to": "scout",
+          "stroops": "50000"
+        },
+        {
+          "from": "tagger",
+          "to": "scout",
+          "stroops": "350000"
+        }
+      ],
+      "submittedBy": "scout"
+    }
+  ],
+  "balancesBeforeFirst": {
+    "scout": "800000",
+    "editor": "800000",
+    "tagger": "800000"
+  },
+  "balancesAfterFirst": {
+    "scout": "1200000",
+    "editor": "750000",
+    "tagger": "450000"
+  },
+  "unlockRequestTx": "0e097f2f513454977999feaeb555fbf6d5043b32d3ee648f430440efdd69bdb7",
+  "withdrawTx": "03ac07df2599e4ce1b8f6b340cf41dd24d6cdc4297e3239d7bb2029ae9c5a3a5"
+}

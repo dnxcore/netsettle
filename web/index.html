@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetSettle dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NetSettle</h1>
+      <p>Agents pay each other with signed receipts; one transaction moves only the difference.</p>
+    </div>
+    <div class="meta">
+      <span class="badge">Stellar testnet</span>
+      <span id="contract"></span>
+      <span id="ledger"></span>
+    </div>
+  </header>
+
+  <p id="error" role="alert" hidden></p>
+
+  <section class="actions" aria-label="Actions">
+    <label>Calls to each peer <input id="calls" type="number" value="50" min="1" max="200"></label>
+    <button id="run" class="primary">Run paid calls</button>
+    <button id="settle-latest">Settle (newest receipts)</button>
+    <button id="settle-all">Settle every receipt</button>
+    <span id="busy" role="status"></span>
+  </section>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section>
+    <h2>If settled now</h2>
+    <div id="pending" class="panel"></div>
+  </section>
+
+  <section>
+    <h2>Agents and their collateral</h2>
+    <div id="agents" class="cards"></div>
+  </section>
+
+  <section>
+    <h2>Settlements on chain</h2>
+    <div class="scroll"><table id="settlements"></table></div>
+  </section>
+
+  <section>
+    <h2>Credit lines</h2>
+    <p class="hint">Collateral a payer has reserved for a payee. Releasing it waits out a delay, so the payee can settle first.</p>
+    <div class="scroll"><table id="lines"></table></div>
+  </section>
+
+  <section class="columns">
+    <div>
+      <h2>Latest calls and receipts</h2>
+      <div class="scroll"><table id="receipts"></table></div>
+    </div>
+    <div>
+      <h2>Activity</h2>
+      <ul id="log" class="panel"></ul>
+    </div>
+  </section>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

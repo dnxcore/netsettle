@@ -1,0 +1,9 @@
+.netsettle/
+node_modules/
+contracts/target/
+contracts/netsettle/test_snapshots/
+web/dist/
+videos/
+.env
+.env.*
+.evidence-private/
